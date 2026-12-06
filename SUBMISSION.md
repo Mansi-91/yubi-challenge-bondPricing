@@ -2,9 +2,9 @@ Submission Header: Problem 1 - High-Precision Bond Pricing Engine
 
 Candidate Name: Mansi Kapse
 
-Institution & Roll Identifier: Vellore Institute of Technology, Bhopal | ROLL_NUMBER_PENDING
+Institution & Roll Identifier: Vellore Institute of Technology | 23BCE10627
 
-GitHub Repository Link: https://github.com/samirwadkar31/yubi-challenge-bond-pricing
+GitHub Repository Link: https://github.com/Mansi-91/YUBI-Assignment
 
 Target Commit Hash: the SHA from git rev-parse HEAD at submission.
 
@@ -37,6 +37,6 @@ Environment: Windows 11, CPython 3.12.10, Intel64 Family 6 Model 186, one proces
 
 Decimal discounting costs about 4.4x versus float. That is accepted because a float engine can be made to look right by widening a tolerance. At 10x throughput the discount loop is not the wall: 73,634 exact discounts/second is well above 10 times the 1,296 end-to-end rate. The wall is rebuilding schedules and re-solving z-spread on every bond. Remediation: cache prepared cash flows by term sheet, solve the spread only for price quotes, and vectorize the float loop. Threads match; the GIL means they are not the scale plan.
 
-8. AI Assistance Audit Log (Mandatory)
+8. AI Assistance Audit Log 
 
 Cursor Grok 4.7 drafted the code. The tests are the check. One guard was written D(-0.5). In Python -0.5 is a binary float, and this engine rejects floats, so the sample curve raised TypeError before any price. The fix is D("-0.5"). The loader fails if the float form returns. A second claim, that the bond is par whenever the coupon equals the yield, fails the halfway case in section 5. Accrued interest stays the day-count slice. Only the coupon-date case is an invariant.
