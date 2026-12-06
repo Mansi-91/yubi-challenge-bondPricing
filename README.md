@@ -8,22 +8,7 @@ One command builds and prices the sample book, checks invariants on that book an
 docker build -t yubi-bond-engine . && docker run --rm yubi-bond-engine
 ```
 
-That is the one graded command. `&&` ties the two steps into a single instruction: build the image, and run it only if the build succeeds.
-
-The same command can also leave the sheet on disk:
-
-```bash
-docker build -t yubi-bond-engine . && docker run --rm -v "$PWD/out:/app/out" yubi-bond-engine
-```
-
-Then open `out/report.html`. `out/results.json` is the machine-readable book. There is no separate web app. The graded interface is this command.
-
-On a machine that already has CPython 3.12 and no Docker daemon, the same entrypoint is:
-
-```bash
-PYTHONPATH=src python -m bond_engine run --input data/sample --output out
-PYTHONPATH=src python -m unittest discover -s tests -v
-```
+That is the one graded command. `&&` ties the build and the run into that single instruction: the container runs only if the image builds. It prints the sheet and exits. There is no separate web app.
 
 Runtime dependencies: none. The image is `python:3.12.10-slim-bookworm`. Tests use the standard library. Nothing is installed with pip, so the container cannot fail on an unpinned package.
 
@@ -46,7 +31,7 @@ README.md
 SUBMISSION.md
 Dockerfile
 pyproject.toml          # requires-python 3.12, dependencies = []
-Makefile                # make run  |  make test
+Makefile                # runs the same Docker command
 src/bond_engine/        # calendar, day count, schedule, curve, solver, pricer
 tests/                  # unit, edge, and invariant tests
 data/sample/book.json   # input, not an answer key
