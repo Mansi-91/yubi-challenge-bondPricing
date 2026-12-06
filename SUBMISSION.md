@@ -6,8 +6,7 @@ Institution & Roll Identifier: Vellore Institute of Technology | 23BCE10627
 
 GitHub Repository Link: https://github.com/Mansi-91/YUBI-Assignment
 
-Target Commit Hash: the SHA from git rev-parse HEAD at submission.
-
+Target Commit Hash: f051c898a4e7012432a8d08ddff5d78453e61e1d
 1. Problem Definition
 
 Input is a term sheet and a market: day count, coupon grid, stubs, holidays, a par curve, and demand observations. Output is a deterministic price, cash-flow schedule, yield and risk, z-spread, and price elasticity of demand. Bond ids are not answers. A hidden book uses the same path as the sample.
